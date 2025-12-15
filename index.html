@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Atlet Hunters Basketball</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    min-height: 100vh;
+    padding: 20px;
+    animation: gradientShift 15s ease infinite;
+    background-size: 400% 400%;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Floating particles background */
+  body::before {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header with glass effect */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 30px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-50px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .logo-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 12px;
+  }
+
+  .logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+    animation: logoFloat 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  @keyframes logoFloat {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+    75% {
+      transform: translateY(-8px) rotate(-2deg);
+    }
+  }
+
+  h2 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 800;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+  }
+
+  /* Search bar with modern design */
+  .search-container {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    animation: fadeInUp 1s ease;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .search-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    border-radius: 60px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+  }
+
+  .search-box:focus-within {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 18px 55px 18px 28px;
+    border-radius: 60px;
+    border: none;
+    font-size: 16px;
+    background: transparent;
+    color: #ffffff;
+    outline: none;
+    font-weight: 500;
+  }
+
+  .search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    transition: transform 0.3s ease;
+  }
+
+  .search-box:focus-within .search-icon {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  /* Stats with animation */
+  .stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    animation: fadeIn 1.2s ease;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    padding: 20px 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Table with glassmorphism */
+  .table-wrapper {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: scaleIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  th {
+    padding: 22px 20px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+
+  tbody tr {
+    animation: rowSlideIn 0.5s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  @keyframes rowSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  tbody tr::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.4s ease;
+  }
+
+  tbody tr:hover::after {
+    width: 100%;
+  }
+
+  tbody tr:nth-child(even) {
+    background: rgba(249, 250, 251, 0.5);
+  }
+
+  tbody tr:hover {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.12) 0%, rgba(138, 43, 226, 0.12) 100%);
+    transform: translateX(8px) scale(1.01);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+  }
+
+  td {
+    padding: 20px 20px;
+    text-align: center;
+    font-size: 15px;
+    color: #1f2937;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+    font-weight: 500;
+  }
+
+  td:first-child {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 16px;
+  }
+
+  .no-data {
+    text-align: center;
+    padding: 60px;
+    color: #9ca3af;
+    font-style: italic;
+    font-size: 16px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    body {
+      padding: 15px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    .header {
+      padding: 25px 15px;
+      border-radius: 20px;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+    }
+
+    .search-box input {
+      padding: 16px 50px 16px 22px;
+      font-size: 15px;
+    }
+
+    .stats-container {
+      gap: 15px;
+    }
+
+    .stat-card {
+      padding: 15px 25px;
+    }
+
+    .stat-number {
+      font-size: 28px;
+    }
+
+    .table-wrapper {
+      border-radius: 20px;
+    }
+
+    /* Card style untuk mobile */
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    tr {
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+    }
+
+    tr::after {
+      display: none;
+    }
+
+    tr:hover {
+      transform: scale(1.02);
+    }
+
+    td {
+      position: relative;
+      padding: 14px 18px 14px 45%;
+      text-align: right;
+      border: none;
+      border-bottom: 1px solid rgba(243, 244, 246, 0.8);
+    }
+
+    td:last-child {
+      border-bottom: none;
+    }
+
+    td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: #667eea;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+    }
+
+    td:first-child {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+      padding: 18px;
+    }
+
+    td:first-child:before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h2 {
+      font-size: 22px;
+    }
+
+    .search-box input {
+      padding: 14px 45px 14px 20px;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 12px 15px 12px 42%;
+      font-size: 14px;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-title">
+        <img src="img/hun.png" alt="Hunters Basketball Logo" class="logo">
+        <h2>Atlet Hunters Basketball</h2>
+      </div>
+      <div class="subtitle">Program Pengembangan Atlet Muda</div>
+    </div>
+
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🏀 Cari nama atlet atau asal sekolah..." onkeyup="searchData()">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-number" id="totalAtlet">22</div>
+        <div class="stat-label">Total Atlet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="resultCount">22</div>
+        <div class="stat-label">Hasil Pencarian</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Atlet</th>
+            <th>Umur</th>
+            <th>Tanggal Lahir</th>
+            <th>Asal Sekolah</th>
+          </tr>
+        </thead>
+        <tbody id="tableData"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+const dataPeserta = [
+  {nama:"ALFARIZONA CHESTA GUMILAR", umur:13, lahir:"06/06/2012", sekolah:"SMPN 2 SUBANG"},
+  {nama:"ATHALIA ZAHRA PUTRI", umur:9, lahir:"01/04/2016", sekolah:"SMP NEGERI 6 SUBANG"},
+  {nama:"DERREL RAFISQY PRASETYA", umur:15, lahir:"07/10/2010", sekolah:"SMPN 1 SUBANG"},
+  {nama:"DESY NUR ANGGRAENI", umur:14, lahir:"15/12/2011", sekolah:"SMPN 4 SUBANG"},
+  {nama:"ELIZAVETA LUV", umur:12, lahir:"22/07/2013", sekolah:"SMP YOS SUDARSO SUBANG"},
+  {nama:"EZRA MARIA MANULLANG", umur:14, lahir:"08/06/2011", sekolah:"SMP YOS SUDARSO SUBANG"},
+  {nama:"FADHILATUL AZKA APRIYANTO", umur:13, lahir:"05/06/2012", sekolah:"SMPN 2 SUBANG"},
+  {nama:"FAREL RASYA KHALIL QIFARY", umur:14, lahir:"14/05/2011", sekolah:"SMPN 1 SUBANG"},
+  {nama:"FERNANDO JUSTIN", umur:13, lahir:"07/06/2012", sekolah:"SMP NEGERI 1 SUBANG"},
+  {nama:"GEISLYN ANGELINE", umur:14, lahir:"01/11/2012", sekolah:"SMP YOS SUDARSO"},
+  {nama:"HANNA RAUDHATUL JANNAH", umur:14, lahir:"14/06/2011", sekolah:"SMP IT ALAMY"},
+  {nama:"ILHAM SYAHRIL KARMI", umur:14, lahir:"11/09/2011", sekolah:"SMP IT ALAMY"},
+  {nama:"JIHAN AULYA FADHILAH", umur:14, lahir:"12/05/2011", sekolah:"SMPN 4 SUBANG"},
+  {nama:"LYO ALFATHIR", umur:15, lahir:"03/10/2010", sekolah:"SMPN 2 SUBANG"},
+  {nama:"MATTHEW PEDROSA MANURUNG", umur:11, lahir:"10/01/2014", sekolah:"SMP YOS SUDARSO SUBANG"},
+  {nama:"NADIYA JULLYA LESTARI", umur:13, lahir:"13/07/2012", sekolah:"MTsN 1 SUBANG"},
+  {nama:"NADYA PUTRI KHAIRUNISA", umur:16, lahir:"16/09/2009", sekolah:"SMAN 1 SUBANG"},
+  {nama:"RAFFASYA AIDIL ADDIMAYSQI", umur:15, lahir:"15/09/2010", sekolah:"SMPN 2 SUBANG"},
+  {nama:"RIO RIVANDA HARIANA", umur:16, lahir:"23/01/2009", sekolah:"SMA NEGERI 1 PAGADEN"},
+  {nama:"SYAKIRA LESTARI PURNAVIANI", umur:14, lahir:"30/05/2011", sekolah:"SMP IT ALAMY"},
+  {nama:"WALID GALIH SYAFIK", umur:18, lahir:"02/06/2007", sekolah:"SMA YADIKA KALIJATI"},
+  {nama:"WILDA TSANI BERLIANA", umur:15, lahir:"01/07/2010", sekolah:"SMAN 1 SUBANG"}
+];
+
+const tableBody = document.getElementById("tableData");
+const resultCountEl = document.getElementById("resultCount");
+const totalAtletEl = document.getElementById("totalAtlet");
+
+function loadTable(data) {
+  if (data.length === 0) {
+    tableBody.innerHTML = '<tr><td colspan="5" class="no-data">🔍 Tidak ada data yang ditemukan</td></tr>';
+    resultCountEl.textContent = '0';
+    return;
+  }
+
+  tableBody.innerHTML = "";
+  data.forEach((p, i) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td data-label="No">${i + 1}</td>
+      <td data-label="Nama">${p.nama}</td>
+      <td data-label="Umur">${p.umur} tahun</td>
+      <td data-label="Tanggal Lahir">${p.lahir}</td>
+      <td data-label="Asal Sekolah">${p.sekolah}</td>
+    `;
+    row.style.animationDelay = `${i * 0.05}s`;
+    tableBody.appendChild(row);
+  });
+
+  resultCountEl.textContent = data.length;
+}
+
+function searchData() {
+  const keyword = document.getElementById("searchInput").value.toLowerCase();
+  const filtered = dataPeserta.filter(p =>
+    p.nama.toLowerCase().includes(keyword) ||
+    p.sekolah.toLowerCase().includes(keyword)
+  );
+  loadTable(filtered);
+}
+
+// Initialize
+totalAtletEl.textContent = dataPeserta.length;
+loadTable(dataPeserta);
+</script>
+
+</body>
+</html>
